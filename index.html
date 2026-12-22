@@ -3,96 +3,393 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="B.Sc. Electronics Semester VI - Embedded Systems ES03 course website">
+  <meta name="description" content="B.Sc. Electronics Semester VI - ES03 Embedded Systems course, revised course outcomes and AI-assisted NEP 2020 curriculum audit.">
+  <meta name="theme-color" content="#10243a">
   <title>Embedded Systems | ES03</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header class="site-header">
   <nav class="nav container" aria-label="Main navigation">
-    <a class="brand" href="#home"><span class="brand-mark">ES</span><span>Embedded Systems <small>ES03 · B.Sc. Electronics</small></span></a>
+    <a class="brand" href="#home">
+      <span class="brand-mark">ES</span>
+      <span>Embedded Systems <small>ES03 · B.Sc. Electronics</small></span>
+    </a>
     <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
     <div class="nav-links">
-      <a href="#overview">Overview</a><a href="#outcomes">Outcomes</a><a href="#schedule">Schedule</a>
-      <a href="#resources">Resources</a><a href="#assessment">Assessment</a><a href="#contact">Contact</a>
-      <a class="translate-link" id="marathi-translate" href="https://translate.google.com/" target="_blank" rel="noopener" lang="mr" aria-label="Translate this course website into Marathi">अ मराठीमध्ये पहा</a>
+      <a href="#overview">Overview</a>
+      <a href="#outcomes">Outcomes</a>
+      <a href="#nep-audit">NEP 2020 Audit</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#resources">Resources</a>
+      <a href="#assessment">Assessment</a>
+      <a href="#contact">Contact</a>
+      <a class="translate-link" id="marathi-translate"
+         href="https://translate.google.com/translate?sl=en&amp;tl=mr&amp;u=https%3A%2F%2Fk-gh-projects.github.io%2Fes03-embedded-systems%2F"
+         target="_blank" rel="noopener noreferrer" lang="mr"
+         aria-label="Open a Marathi translation of this course website">मराठीमध्ये पहा</a>
     </div>
   </nav>
 </header>
+
 <main>
-<section class="hero" id="home">
-  <div class="container hero-grid">
-    <div>
-      <p class="eyebrow">B.Sc. Electronics · Semester VI · 4 Credits</p>
-      <h1>Build the systems<br><span>that make devices smart.</span></h1>
-      <p class="hero-copy">Explore embedded architectures, microcontrollers, Embedded C, peripheral interfacing, communication and system integration through concepts, practical activities and a mini-project.</p>
-      <div class="hero-actions"><a class="btn primary" href="#schedule">Explore the course</a><a class="btn secondary" href="#outcomes">View course outcomes</a></div>
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">B.Sc. Electronics · Semester VI · 4 Credits</p>
+        <h1>Build the systems<br><span>that make devices smart.</span></h1>
+        <p class="hero-copy">Explore embedded architectures, microcontrollers, Embedded C, peripheral interfacing, communication and system integration through concepts, practical activities, multidisciplinary problem-solving and a mini-project.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#schedule">Explore the course</a>
+          <a class="btn secondary" href="#outcomes">View course outcomes</a>
+        </div>
+      </div>
+      <div class="hero-panel">
+        <div class="chip-art">
+          <div class="chip-core">ES03</div>
+          <span class="pin p1"></span><span class="pin p2"></span>
+          <span class="pin p3"></span><span class="pin p4"></span>
+          <span class="pin p5"></span><span class="pin p6"></span>
+        </div>
+        <div class="stats">
+          <div><strong>50</strong><span>Planned sessions</span></div>
+          <div><strong>5</strong><span>Learning units</span></div>
+          <div><strong>5</strong><span>Course outcomes</span></div>
+        </div>
+      </div>
     </div>
-    <div class="hero-panel">
-      <div class="chip-art"><div class="chip-core">ES03</div><span class="pin p1"></span><span class="pin p2"></span><span class="pin p3"></span><span class="pin p4"></span><span class="pin p5"></span><span class="pin p6"></span></div>
-      <div class="stats"><div><strong>50</strong><span>Planned sessions</span></div><div><strong>5</strong><span>Learning units</span></div><div><strong>5</strong><span>Course outcomes</span></div></div>
+  </section>
+
+  <section class="section container" id="overview">
+    <div class="section-heading">
+      <p class="eyebrow">01 · Start here</p>
+      <h2>Course overview</h2>
+      <p>A practical introduction to the design and operation of computer-based systems embedded within larger electronic products. The course connects electronics and programming with mathematical analysis, real-world applications, responsible design and teamwork.</p>
     </div>
-  </div>
-</section>
-<section class="section container" id="overview">
-  <div class="section-heading"><p class="eyebrow">01 · Start here</p><h2>Course overview</h2><p>A practical introduction to the design and operation of computer-based systems embedded within larger electronic products.</p></div>
-  <div class="overview-grid">
-    <article class="info-card"><span class="card-icon">⌘</span><h3>What you will study</h3><p>Processor and microcontroller architecture, memory, I/O, timers, interrupts, ADC/DAC, Embedded C, real-time concepts, serial buses, sensors, actuators and testing.</p></article>
-    <article class="info-card"><span class="card-icon">⚙</span><h3>How you will learn</h3><p>Interactive lectures, worked examples, hardware/software demonstrations, guided lab exercises, case studies, peer discussion and a mini-project.</p></article>
-    <article class="info-card"><span class="card-icon">◎</span><h3>Recommended preparation</h3><p>Basic digital electronics, introductory C programming and fundamentals of computer organisation are recommended. Confirm prerequisites against the approved curriculum.</p></article>
-  </div>
-  <div class="course-facts"><div><span>Course code</span><strong>ES03</strong></div><div><span>Programme</span><strong>B.Sc. Electronics</strong></div><div><span>Semester</span><strong>VI</strong></div><div><span>Credits</span><strong>4</strong></div><div><span>Sessions</span><strong>50 planned</strong></div></div>
-</section>
-<section class="section soft" id="outcomes"><div class="container">
-  <div class="section-heading"><p class="eyebrow">02 · What you will achieve</p><h2>Course outcomes</h2><p>By the end of the course, students should be able to:</p></div>
-  <div class="outcome-list">
-    <article><b>CO1</b><div><h3>Explain embedded system architecture</h3><p>Explain the architecture, characteristics and applications of embedded systems, microcontrollers and processor-based platforms.</p><span class="tag">Bloom: Understand · L2</span></div></article>
-    <article><b>CO2</b><div><h3>Analyse embedded hardware</h3><p>Analyse embedded hardware components, memory, interfacing circuits and input/output requirements for a given application.</p><span class="tag">Bloom: Analyze · L4</span></div></article>
-    <article><b>CO3</b><div><h3>Develop embedded software</h3><p>Develop embedded software using C programming, interrupts, timers and peripheral interfaces.</p><span class="tag">Bloom: Apply · L3</span></div></article>
-    <article><b>CO4</b><div><h3>Integrate devices and interfaces</h3><p>Integrate sensors, actuators and communication interfaces to implement an embedded-system application.</p><span class="tag">Bloom: Apply · L3</span></div></article>
-    <article><b>CO5</b><div><h3>Evaluate an embedded prototype</h3><p>Evaluate the performance, reliability, power use and safety of an embedded-system prototype and communicate its results.</p><span class="tag">Bloom: Evaluate · L5</span></div></article>
-  </div>
-</div></section>
-<section class="section container" id="schedule">
-  <div class="section-heading"><p class="eyebrow">03 · Learning journey</p><h2>Weekly / session schedule</h2><p>The draft plan contains 50 sessions across five units. Actual calendar dates are to be added after the institution publishes its timetable.</p></div>
-  <div class="schedule-grid">
-    <article class="unit-card"><div class="unit-top"><span>UNIT 01</span><b>10 sessions</b></div><h3>Introduction & processor architecture</h3><p>Embedded-system definitions, characteristics, applications, system architecture, microcontrollers, CPU, memory, buses, clock and reset.</p><small>Primary outcome: CO1</small></article>
-    <article class="unit-card"><div class="unit-top"><span>UNIT 02</span><b>10 sessions</b></div><h3>Hardware & peripherals</h3><p>GPIO, switches, LEDs, displays, keypads, timers, counters, interrupts, ADC/DAC, sensors and actuator drivers.</p><small>Primary outcome: CO2</small></article>
-    <article class="unit-card"><div class="unit-top"><span>UNIT 03</span><b>10 sessions</b></div><h3>Embedded C & real-time concepts</h3><p>Embedded C toolchain, bitwise operations, register access, polling, interrupts, timers, state machines, deadlines and watchdogs.</p><small>Primary outcome: CO3</small></article>
-    <article class="unit-card"><div class="unit-top"><span>UNIT 04</span><b>10 sessions</b></div><h3>Communication & integration</h3><p>UART, SPI, I²C, wireless connectivity overview, sensor data acquisition, actuator control, integration and troubleshooting.</p><small>Primary outcome: CO4</small></article>
-    <article class="unit-card"><div class="unit-top"><span>UNIT 05</span><b>10 sessions</b></div><h3>Design, testing & applications</h3><p>Requirements, system partitioning, power management, reliability, safety, verification, validation, performance and project presentation.</p><small>Primary outcome: CO5</small></article>
-  </div>
-  <details class="session-details"><summary>View all 50 planned sessions</summary><div id="session-table" class="table-wrap"></div></details>
-</section>
-<section class="section soft" id="resources"><div class="container">
-  <div class="section-heading"><p class="eyebrow">04 · Study support</p><h2>Learning resources</h2><p>Use the following as starting points. Follow the exact device, board and toolchain prescribed by your department.</p></div>
-  <div class="resource-grid">
-    <a class="resource-card" href="https://www.nptel.ac.in/" target="_blank" rel="noopener"><span>LEARNING PLATFORM</span><h3>NPTEL</h3><p>Explore relevant courses in embedded systems, microcontrollers, digital systems and programming.</p><em>Visit NPTEL ↗</em></a>
-    <a class="resource-card" href="https://www.arm.com/architecture" target="_blank" rel="noopener"><span>ARCHITECTURE</span><h3>Arm Architecture</h3><p>Reference material on processor architecture and embedded computing platforms.</p><em>Explore Arm ↗</em></a>
-    <a class="resource-card" href="https://www.microchip.com/en-us/products/microcontrollers-and-microprocessors" target="_blank" rel="noopener"><span>MICROCONTROLLERS</span><h3>Microchip</h3><p>Microcontroller product information, documentation and development resources.</p><em>Explore Microchip ↗</em></a>
-    <a class="resource-card" href="https://www.st.com/content/st_com/en.html" target="_blank" rel="noopener"><span>HARDWARE & TOOLS</span><h3>STMicroelectronics</h3><p>MCU documentation, application notes, software and development tools.</p><em>Explore ST ↗</em></a>
-    <a class="resource-card" href="https://www.gnu.org/software/gcc/" target="_blank" rel="noopener"><span>PROGRAMMING</span><h3>GNU Compiler Collection</h3><p>Compiler documentation and references; use the toolchain selected for your lab platform.</p><em>Read GCC docs ↗</em></a>
-    <a class="resource-card" href="https://docs.arduino.cc/" target="_blank" rel="noopener"><span>PROTOTYPING</span><h3>Arduino Documentation</h3><p>Board, language and project references for introductory prototyping where applicable.</p><em>Read Arduino docs ↗</em></a>
-  </div>
-  <p class="note">These are supplementary external resources, not a substitute for the prescribed syllabus, laboratory manual, lecture notes or recommended textbooks.</p>
-</div></section>
-<section class="section container" id="assessment">
-  <div class="section-heading"><p class="eyebrow">05 · Demonstrate your learning</p><h2>Assessment plan</h2><p>Suggested assessment components and outcome coverage. Official marks, weightages and examination rules must be supplied by the department.</p></div>
-  <div class="table-wrap"><table><thead><tr><th>Component</th><th>Suggested evidence</th><th>CO coverage</th></tr></thead><tbody>
-  <tr><td>Class tests / quizzes</td><td>Concept checks, short tests and problem-solving questions</td><td>CO1, CO2, CO3</td></tr>
-  <tr><td>Laboratory exercises</td><td>Interfacing, coding, debugging and observation records</td><td>CO2, CO3, CO4</td></tr>
-  <tr><td>Mini-project</td><td>Prototype, source code, demonstration and technical report</td><td>CO3, CO4, CO5</td></tr>
-  <tr><td>Assignment / case study</td><td>Architecture analysis, design choices and technical write-up</td><td>CO1, CO2, CO5</td></tr>
-  <tr><td>End-semester assessment</td><td>Written and/or practical assessment as per institutional rules</td><td>CO1–CO5</td></tr>
-  </tbody></table></div>
-  <div class="assessment-callout"><strong>Assessment integrity</strong><p>No marks distribution has been invented. The course coordinator should insert the approved assessment scheme and rubrics before publishing this section as an official course page.</p></div>
-</section>
-<section class="section contact-section" id="contact"><div class="container contact-grid">
-  <div><p class="eyebrow">06 · Get in touch</p><h2>Contact the course team</h2><p>For questions about lectures, laboratory activities, assignments or project work, contact the course coordinator through the department.</p></div>
-  <div class="contact-card"><p><span>Institution</span><strong>[Institution name]</strong></p><p><span>Department</span><strong>Department of Electronics</strong></p><p><span>Course coordinator</span><strong>[Faculty name]</strong></p><p><span>Email</span><strong>[Official department / faculty email]</strong></p><p><span>Office hours</span><strong>[Add consultation hours]</strong></p><p class="small">Replace bracketed fields with verified institutional contact information before publishing.</p></div>
-</div></section>
+    <div class="overview-grid">
+      <article class="info-card">
+        <span class="card-icon">⌘</span>
+        <h3>What you will study</h3>
+        <p>Processor and microcontroller architecture, memory, I/O, timers, interrupts, ADC/DAC, Embedded C, real-time concepts, serial buses, sensors, actuators, testing and system integration.</p>
+      </article>
+      <article class="info-card">
+        <span class="card-icon">⚙</span>
+        <h3>How you will learn</h3>
+        <p>Interactive lectures, worked examples, hardware/software demonstrations, guided laboratory exercises, case studies, peer discussion, problem-based activities and a multidisciplinary mini-project.</p>
+      </article>
+      <article class="info-card">
+        <span class="card-icon">◎</span>
+        <h3>Recommended preparation</h3>
+        <p>Basic digital electronics, introductory C programming and fundamentals of computer organisation are recommended. Confirm prerequisites against the approved curriculum.</p>
+      </article>
+    </div>
+    <div class="course-facts">
+      <div><span>Course code</span><strong>ES03</strong></div>
+      <div><span>Programme</span><strong>B.Sc. Electronics</strong></div>
+      <div><span>Semester</span><strong>VI</strong></div>
+      <div><span>Credits</span><strong>4</strong></div>
+      <div><span>Sessions</span><strong>50 planned</strong></div>
+    </div>
+  </section>
+
+  <section class="section soft" id="outcomes">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">02 · What you will achieve</p>
+        <h2>Revised course outcomes</h2>
+        <p>By the end of the course, students should be able to demonstrate the following measurable, multidisciplinary competencies.</p>
+      </div>
+      <div class="outcome-list">
+        <article>
+          <b>CO1</b>
+          <div>
+            <h3>Analyse a real-world embedded-system problem</h3>
+            <p>Analyse a given application problem using electronics, mathematics and computer science; define its input, output and operating requirements; and justify suitable hardware and software choices.</p>
+            <span class="tag">Bloom: Analyse · Level 4</span>
+          </div>
+        </article>
+        <article>
+          <b>CO2</b>
+          <div>
+            <h3>Design and develop an embedded prototype</h3>
+            <p>Design, assemble and demonstrate a sensor-based prototype by integrating electronic circuits, a microcontroller, Embedded C programming and mathematical measurement or data analysis.</p>
+            <span class="tag">Bloom: Create · Level 6</span>
+          </div>
+        </article>
+        <article>
+          <b>CO3</b>
+          <div>
+            <h3>Implement, test and debug an application</h3>
+            <p>Implement a real-time embedded application using suitable programming techniques and communication protocols; test its operation, diagnose faults and report measured performance against stated requirements.</p>
+            <span class="tag">Bloom: Apply, Analyse and Evaluate · Levels 3–5</span>
+          </div>
+        </article>
+        <article>
+          <b>CO4</b>
+          <div>
+            <h3>Evaluate responsible and sustainable design</h3>
+            <p>Evaluate an embedded-system design in terms of energy use, cost, safety, privacy, accessibility and environmental impact, and recommend evidence-based improvements.</p>
+            <span class="tag">Bloom: Evaluate · Level 5</span>
+          </div>
+        </article>
+        <article>
+          <b>CO5</b>
+          <div>
+            <h3>Collaborate, document and communicate</h3>
+            <p>Work collaboratively to develop and demonstrate an embedded-system project, maintain technical documentation and communicate its operation, results and social relevance to technical and non-technical audiences.</p>
+            <span class="tag">Competencies: Teamwork, documentation and communication</span>
+          </div>
+        </article>
+      </div>
+      <p class="note">The revised outcomes are proposed for curriculum review. The department should verify their wording and mapping against the officially approved syllabus and programme outcomes.</p>
+    </div>
+  </section>
+
+  <section class="section container" id="nep-audit">
+    <div class="section-heading">
+      <p class="eyebrow">03 · Curriculum quality review</p>
+      <h2>AI-assisted NEP 2020 audit</h2>
+      <p>This preliminary review examines the course information published on this website and identifies opportunities to strengthen multidisciplinary learning, practical competencies, responsible technology and continuous assessment.</p>
+    </div>
+
+    <div class="assessment-callout">
+      <strong>Audit method</strong>
+      <p>AI was used as a curriculum-review assistant to organise the published course outcomes, learning units, activities and assessment plan; compare them with selected NEP 2020 educational priorities; identify gaps; and propose improvements. The findings require review and validation by the department. They are not an official compliance certification.</p>
+    </div>
+
+    <div class="table-wrap" style="margin-top: 22px;">
+      <table>
+        <thead>
+          <tr>
+            <th>NEP-related focus</th>
+            <th>Evidence in the current course</th>
+            <th>Gap identified</th>
+            <th>Recommended improvement</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Multidisciplinary learning</td>
+            <td>The course combines electronics, microcontrollers, programming and system integration.</td>
+            <td>Connections with mathematics, environmental studies and community needs are not consistently explicit.</td>
+            <td>Use interdisciplinary case studies and projects that combine sensor data, programming, measurement and a real-world application.</td>
+          </tr>
+          <tr>
+            <td>Competency-based education</td>
+            <td>Five course outcomes and laboratory activities are described.</td>
+            <td>Some outcomes do not specify observable evidence or clear performance criteria.</td>
+            <td>Assess requirement analysis, circuit design, working code, testing records, fault diagnosis and project demonstrations using rubrics.</td>
+          </tr>
+          <tr>
+            <td>Experiential and problem-based learning</td>
+            <td>Hardware/software demonstrations, guided laboratory exercises and a mini-project are included.</td>
+            <td>The published plan does not detail a structured process for solving open-ended community or industry problems.</td>
+            <td>Add problem briefs, design constraints, prototype iterations, testing, reflection and project demonstrations.</td>
+          </tr>
+          <tr>
+            <td>Environmental sustainability</td>
+            <td>Power management is included in the design and applications unit.</td>
+            <td>Energy use, battery life, repairability and electronic waste are not developed as explicit evaluation criteria.</td>
+            <td>Include energy measurement, low-power design choices, responsible component use and e-waste awareness in a project review.</td>
+          </tr>
+          <tr>
+            <td>Ethics and social responsibility</td>
+            <td>Safety and reliability appear in the course topics.</td>
+            <td>Privacy, data protection, accessibility, affordability and social impact are not explicit course requirements.</td>
+            <td>Ask students to consider user safety, consent and privacy, accessible operation, affordability and possible social effects.</td>
+          </tr>
+          <tr>
+            <td>Teamwork and communication</td>
+            <td>A mini-project and project presentation are included.</td>
+            <td>Team roles, individual contribution, peer feedback and communication for non-technical users are not specified.</td>
+            <td>Use team role records, individual reflections, peer assessment, technical reports and short user-focused presentations.</td>
+          </tr>
+          <tr>
+            <td>Continuous assessment and feedback</td>
+            <td>Quizzes, laboratory exercises, assignments and a mini-project are suggested.</td>
+            <td>Rubrics, formative feedback, self-assessment and evidence of improvement are not described.</td>
+            <td>Provide assessment rubrics, milestone feedback, practical checklists, peer review and student self-reflection.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-heading" style="margin-top: 34px;">
+      <p class="eyebrow">Suggested multidisciplinary activity</p>
+      <h3>Project example: Smart agricultural monitoring system</h3>
+      <p>Students can design a prototype that collects environmental readings and presents useful information to support a small agricultural use case. The project is a proposed learning activity, not an additional approved syllabus requirement.</p>
+    </div>
+    <div class="overview-grid">
+      <article class="info-card">
+        <h3>Electronics</h3>
+        <p>Connect sensors, signal-conditioning circuits, a microcontroller and suitable output devices.</p>
+      </article>
+      <article class="info-card">
+        <h3>Mathematics and data</h3>
+        <p>Calibrate readings, calculate averages or thresholds, compare measurements and interpret trends.</p>
+      </article>
+      <article class="info-card">
+        <h3>Computer science</h3>
+        <p>Write Embedded C code, process inputs, implement control logic and communicate sensor data.</p>
+      </article>
+      <article class="info-card">
+        <h3>Environmental studies</h3>
+        <p>Discuss water conservation, energy consumption, battery use and responsible disposal of electronic components.</p>
+      </article>
+      <article class="info-card">
+        <h3>Social responsibility</h3>
+        <p>Consider affordability, ease of use, accessibility, user safety and the needs of intended users.</p>
+      </article>
+      <article class="info-card">
+        <h3>Practical competency</h3>
+        <p>Submit a working prototype, source code, test results, fault log, project report and team presentation.</p>
+      </article>
+    </div>
+
+    <div class="assessment-callout" style="margin-top: 24px;">
+      <strong>Audit conclusion</strong>
+      <p>ES03 already provides a technical foundation through processor architecture, peripherals, Embedded C, communication and project work. Its alignment with the educational direction of NEP 2020 can be strengthened by making multidisciplinary connections explicit, defining observable competencies, embedding sustainability and ethical considerations, and using transparent assessment rubrics with regular feedback.</p>
+    </div>
+    <p class="note">Scope and limitation: This is a preliminary AI-assisted review of the course webpage supplied for editing. A complete institutional audit would also require the approved syllabus, programme outcomes, laboratory manual, teaching plan, assessment regulations and faculty review.</p>
+  </section>
+
+  <section class="section soft" id="schedule">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">04 · Learning journey</p>
+        <h2>Weekly / session schedule</h2>
+        <p>The draft plan contains 50 sessions across five units. Actual calendar dates are to be added after the institution publishes its timetable.</p>
+      </div>
+      <div class="schedule-grid">
+        <article class="unit-card">
+          <div class="unit-top"><span>UNIT 01</span><b>10 sessions</b></div>
+          <h3>Introduction &amp; processor architecture</h3>
+          <p>Embedded-system definitions, characteristics, applications, system architecture, microcontrollers, CPU, memory, buses, clock and reset.</p>
+          <small>Primary outcome: CO1</small>
+        </article>
+        <article class="unit-card">
+          <div class="unit-top"><span>UNIT 02</span><b>10 sessions</b></div>
+          <h3>Hardware &amp; peripherals</h3>
+          <p>GPIO, switches, LEDs, displays, keypads, timers, counters, interrupts, ADC/DAC, sensors and actuator drivers.</p>
+          <small>Primary outcome: CO2</small>
+        </article>
+        <article class="unit-card">
+          <div class="unit-top"><span>UNIT 03</span><b>10 sessions</b></div>
+          <h3>Embedded C &amp; real-time concepts</h3>
+          <p>Embedded C toolchain, bitwise operations, register access, polling, interrupts, timers, state machines, deadlines and watchdogs.</p>
+          <small>Primary outcome: CO3</small>
+        </article>
+        <article class="unit-card">
+          <div class="unit-top"><span>UNIT 04</span><b>10 sessions</b></div>
+          <h3>Communication &amp; integration</h3>
+          <p>UART, SPI, I²C, wireless connectivity overview, sensor data acquisition, actuator control, integration and troubleshooting.</p>
+          <small>Primary outcomes: CO2 and CO3</small>
+        </article>
+        <article class="unit-card">
+          <div class="unit-top"><span>UNIT 05</span><b>10 sessions</b></div>
+          <h3>Design, testing &amp; applications</h3>
+          <p>Requirements, system partitioning, power management, reliability, safety, verification, validation, performance, sustainability and project presentation.</p>
+          <small>Primary outcomes: CO4 and CO5</small>
+        </article>
+      </div>
+      <details class="session-details">
+        <summary>View all 50 planned sessions</summary>
+        <div id="session-table" class="table-wrap"></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="section soft" id="resources">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">05 · Study support</p>
+        <h2>Learning resources</h2>
+        <p>Use the following as starting points. Follow the exact device, board and toolchain prescribed by your department.</p>
+      </div>
+      <div class="resource-grid">
+        <a class="resource-card" href="https://www.nptel.ac.in/" target="_blank" rel="noopener noreferrer"><span>LEARNING PLATFORM</span><h3>NPTEL</h3><p>Explore relevant courses in embedded systems, microcontrollers, digital systems and programming.</p><em>Visit NPTEL ↗</em></a>
+        <a class="resource-card" href="https://www.arm.com/architecture" target="_blank" rel="noopener noreferrer"><span>ARCHITECTURE</span><h3>Arm Architecture</h3><p>Reference material on processor architecture and embedded computing platforms.</p><em>Explore Arm ↗</em></a>
+        <a class="resource-card" href="https://www.microchip.com/en-us/products/microcontrollers-and-microprocessors" target="_blank" rel="noopener noreferrer"><span>MICROCONTROLLERS</span><h3>Microchip</h3><p>Microcontroller product information, documentation and development resources.</p><em>Explore Microchip ↗</em></a>
+        <a class="resource-card" href="https://www.st.com/content/st_com/en.html" target="_blank" rel="noopener noreferrer"><span>HARDWARE &amp; TOOLS</span><h3>STMicroelectronics</h3><p>MCU documentation, application notes, software and development tools.</p><em>Explore ST ↗</em></a>
+        <a class="resource-card" href="https://www.gnu.org/software/gcc/" target="_blank" rel="noopener noreferrer"><span>PROGRAMMING</span><h3>GNU Compiler Collection</h3><p>Compiler documentation and references; use the toolchain selected for your lab platform.</p><em>Read GCC docs ↗</em></a>
+        <a class="resource-card" href="https://docs.arduino.cc/" target="_blank" rel="noopener noreferrer"><span>PROTOTYPING</span><h3>Arduino Documentation</h3><p>Board, language and project references for introductory prototyping where applicable.</p><em>Read Arduino docs ↗</em></a>
+      </div>
+      <p class="note">These are supplementary external resources, not a substitute for the prescribed syllabus, laboratory manual, lecture notes or recommended textbooks.</p>
+    </div>
+  </section>
+
+  <section class="section container" id="assessment">
+    <div class="section-heading">
+      <p class="eyebrow">06 · Demonstrate your learning</p>
+      <h2>Competency-based assessment plan</h2>
+      <p>Suggested assessment activities, evidence and outcome coverage. Official marks, weightages and examination rules must be supplied by the department.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Assessment component</th><th>Evidence of learning / competency</th><th>CO coverage</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Class tests / quizzes</td><td>Concept checks, short tests, numerical problems and analysis of embedded-system scenarios.</td><td>CO1, CO2, CO3</td></tr>
+          <tr><td>Laboratory exercises</td><td>Correct circuit connections, working code, observation records, testing and debugging evidence.</td><td>CO2, CO3</td></tr>
+          <tr><td>Problem-based assignment / case study</td><td>Problem definition, system requirements, block diagram, design justification and written analysis.</td><td>CO1, CO2</td></tr>
+          <tr><td>Multidisciplinary mini-project</td><td>Working prototype, source code, demonstration, test results and technical report.</td><td>CO1, CO2, CO3, CO5</td></tr>
+          <tr><td>Sustainability and ethics review</td><td>Evaluation of energy use, cost, safety, privacy, accessibility and environmental impact.</td><td>CO4</td></tr>
+          <tr><td>Peer and self-assessment</td><td>Team contribution record, peer feedback, individual reflection and evidence of collaboration.</td><td>CO5</td></tr>
+          <tr><td>Project presentation</td><td>Clear explanation of design, test results, limitations and relevance to users or community.</td><td>CO3, CO5</td></tr>
+          <tr><td>End-semester assessment</td><td>Written and/or practical assessment as per institutional rules.</td><td>CO1–CO5</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="overview-grid" style="margin-top: 24px;">
+      <article class="info-card">
+        <h3>Technical performance</h3>
+        <p>Check circuit functionality, code correctness, interface operation, measured performance and debugging method.</p>
+      </article>
+      <article class="info-card">
+        <h3>Design and problem-solving</h3>
+        <p>Check requirement analysis, design choices, use of evidence, testing and improvement of the prototype.</p>
+      </article>
+      <article class="info-card">
+        <h3>Professional skills</h3>
+        <p>Check teamwork, individual contribution, documentation, presentation and responsible design decisions.</p>
+      </article>
+    </div>
+
+    <div class="assessment-callout">
+      <strong>Assessment integrity</strong>
+      <p>No marks distribution has been invented. The course coordinator should approve the assessment scheme, performance levels and rubrics before publishing this section as an official course assessment plan.</p>
+    </div>
+  </section>
+
+  <section class="section contact-section" id="contact">
+    <div class="container contact-grid">
+      <div>
+        <p class="eyebrow">07 · Get in touch</p>
+        <h2>Contact the course team</h2>
+        <p>For questions about lectures, laboratory activities, assignments or project work, contact the course coordinator through the department.</p>
+      </div>
+      <div class="contact-card">
+        <p><span>Institution</span><strong>[Institution name]</strong></p>
+        <p><span>Department</span><strong>Department of Electronics</strong></p>
+        <p><span>Course coordinator</span><strong>[Faculty name]</strong></p>
+        <p><span>Email</span><strong>[Official department / faculty email]</strong></p>
+        <p><span>Office hours</span><strong>[Add consultation hours]</strong></p>
+        <p class="small">Replace bracketed fields with verified institutional contact information before publishing.</p>
+      </div>
+    </div>
+  </section>
 </main>
-<footer><div class="container footer-inner"><span>ES03 · Embedded Systems</span><span>B.Sc. Electronics · Semester VI</span><a href="#home">Back to top ↑</a></div><p class="footer-note">Course information is a draft for academic review. Refer to the approved institutional syllabus for authoritative requirements.</p></footer>
+
+<footer>
+  <div class="container footer-inner">
+    <span>ES03 · Embedded Systems</span>
+    <span>B.Sc. Electronics · Semester VI</span>
+    <a href="#home">Back to top ↑</a>
+  </div>
+  <p class="footer-note">Course information is a draft for academic review. Refer to the approved institutional syllabus for authoritative requirements.</p>
+</footer>
 <script src="script.js"></script>
 </body>
 </html>
