@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AI-generated embedded systems teaching case and CO-mapped gamified quiz for ES03.">
+<title>ES03 | Smart Irrigation Case & Challenge</title>
+<style>
+:root{--navy:#10243a;--blue:#1769aa;--cyan:#dff4fb;--ink:#203044;--muted:#607184;--paper:#f4f7fb;--white:#fff;--green:#147d55;--amber:#a45b00;--line:#dce5ee}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(120deg,#10243a,#1769aa);color:white;padding:42px 20px}
+.wrap{max-width:1000px;margin:auto;padding:0 20px}header .eyebrow{letter-spacing:.12em;text-transform:uppercase;font-size:.78rem;font-weight:700;color:#bde9ff}
+h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.12;margin:.45rem 0}header p{max-width:760px;color:#e5f3ff}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}nav a{color:white;border:1px solid #ffffff66;border-radius:30px;padding:7px 13px;text-decoration:none;font-size:.9rem}
+main{padding:28px 0 60px}.card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:24px;margin:18px 0;box-shadow:0 5px 18px #18334b0a}
+h2{color:var(--navy);margin-top:0;font-size:1.55rem}h3{color:#174e78;margin-bottom:6px}
+.tag{display:inline-block;background:var(--cyan);color:#075477;border-radius:20px;padding:3px 10px;font-size:.78rem;font-weight:700;margin:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.tile{background:#f4f8fc;border:1px solid var(--line);border-radius:12px;padding:14px}
+.callout{border-left:4px solid var(--blue);background:#edf6fc;padding:14px 17px;border-radius:8px}
+ol,ul{padding-left:23px}.muted{color:var(--muted);font-size:.92rem}
+button{background:var(--blue);color:white;border:0;border-radius:9px;padding:11px 17px;font-weight:700;cursor:pointer;font-size:1rem}
+button:hover{filter:brightness(.92)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f0a62b;outline-offset:3px}
+button.secondary{background:#e8eef5;color:var(--navy)}.question{border:1px solid var(--line);padding:17px;border-radius:12px;margin:15px 0}
+.question legend{font-weight:700;color:var(--navy);padding:0 5px}.options{display:grid;gap:8px;margin-top:10px}
+.option{display:flex;gap:10px;align-items:flex-start;background:#f7f9fc;border:1px solid var(--line);border-radius:9px;padding:10px;cursor:pointer}
+.option:hover{border-color:var(--blue)}.option input{margin-top:5px;accent-color:var(--blue)}
+.feedback{display:none;margin-top:10px;padding:10px;border-radius:8px;font-size:.93rem}.feedback.good{display:block;background:#e7f6ee;color:#125b3d}.feedback.bad{display:block;background:#fff2e5;color:#7a4200}
+#result{display:none;margin-top:18px;padding:18px;background:#edf6fc;border-radius:12px}
+.progress{height:10px;background:#e5edf4;border-radius:10px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;width:0;background:#1a9b70;transition:width .3s}
+footer{background:var(--navy);color:#dceaf6;padding:25px 0}footer a{color:#bde9ff}
+@media(max-width:600px){.card{padding:17px}header{padding:32px 0}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="eyebrow">ES03 · B.Sc. Electronics · Semester VI</div>
+<h1>Smart Irrigation: From Sensor to Sustainable Decision</h1>
+<p>An AI-generated teaching case, collaborative discussion activity and 12-question gamified challenge aligned with the five course outcomes of Embedded Systems.</p>
+<div><span class="tag">Teaching case</span><span class="tag">CO1–CO5</span><span class="tag">12-question quiz</span></div>
+<nav><a href="#case">Teaching case</a><a href="#discussion">Discussion</a><a href="#cos">CO alignment</a><a href="#quiz">Play the quiz</a></nav>
+</div>
+</header>
+<main class="wrap">
+<section class="card" id="case">
+<h2>1. Teaching case</h2>
+<p><strong>Case title:</strong> Designing a low-cost, solar-powered smart irrigation controller for a small farm</p>
+<div class="callout"><strong>Problem statement</strong><br>
+A small farm experiences irregular water availability and relies on manual irrigation. The farmer wants a low-cost controller that monitors soil moisture, starts a water pump only when needed, indicates faults, and can operate from a small solar-powered supply. The design team must select a suitable microcontroller platform, connect sensors and actuators, write dependable firmware, and demonstrate that the prototype is safe, energy-conscious and reliable.</div>
+<h3>Scenario and constraints</h3>
+<ul>
+<li>A soil-moisture sensor provides an analogue voltage that must be sampled and interpreted.</li>
+<li>A water-level switch or sensor should prevent the pump from running when the storage tank is empty.</li>
+<li>A pump requires a suitable driver stage; it must not be powered directly from a microcontroller GPIO pin.</li>
+<li>A local display or status LEDs should communicate states such as standby, watering, low tank and fault.</li>
+<li>The controller should avoid rapid pump switching, recover safely after reset, and use power efficiently.</li>
+<li>The team has a limited budget and must document assumptions, test results and design trade-offs.</li>
+</ul>
+<h3>Suggested system architecture</h3>
+<div class="grid">
+<div class="tile"><strong>Inputs</strong><br>Soil-moisture sensor, tank-level sensor, optional manual override</div>
+<div class="tile"><strong>Processing</strong><br>Microcontroller, ADC, timer, interrupt inputs, firmware state machine</div>
+<div class="tile"><strong>Outputs</strong><br>Pump driver, status LEDs, buzzer or display</div>
+<div class="tile"><strong>Support</strong><br>Solar panel, charge controller, battery, regulated supply and protection</div>
+</div>
+<p class="muted">This is a conceptual case. Students should select actual components only after checking the approved laboratory platform, electrical ratings, sensor characteristics and local safety requirements.</p>
+<h3>Student task</h3>
+<p>Work in teams as an embedded-system design group. Propose a block diagram, justify the controller and interfaces, develop a control strategy, identify failure modes, and prepare a short test plan. Use measured evidence rather than unsupported claims when evaluating the prototype.</p>
+</section>
+
+<section class="card" id="discussion">
+<h2>2. Discussion questions</h2>
+<ol>
+<li>Which functions belong in hardware and which belong in firmware? Explain your partitioning.</li>
+<li>What microcontroller resources are required for analogue sensing, timing, user indication and fault handling?</li>
+<li>How would you condition, calibrate and validate the soil-moisture sensor readings?</li>
+<li>Would polling, interrupts or a combination be appropriate for the tank-level input and periodic sensor sampling? Justify your choice.</li>
+<li>Draw or describe a finite-state machine for standby, watering, tank-empty and fault conditions.</li>
+<li>Which communication interface would you choose if the design later included a remote display or data logger? Explain the trade-offs.</li>
+<li>Identify at least four possible failure modes and propose a detection or mitigation method for each.</li>
+<li>How would you measure energy consumption, response time and reliability during prototype evaluation?</li>
+<li>What safety measures are needed when a low-voltage controller operates a pump or other higher-power load?</li>
+<li>How could the design be adapted for different soil types, crops, water availability and affordability constraints?</li>
+</ol>
+</section>
+
+<section class="card" id="cos">
+<h2>3. Course outcome alignment</h2>
+<div class="grid">
+<div class="tile"><strong>CO1 · Explain architecture</strong><p>Explain the roles of the microcontroller, memory, ADC, timers, I/O and power subsystem in the irrigation controller.</p><span class="tag">Understand · L2</span></div>
+<div class="tile"><strong>CO2 · Analyse hardware</strong><p>Analyse sensor signals, GPIO requirements, driver circuitry, power regulation and interface ratings for the application.</p><span class="tag">Analyse · L4</span></div>
+<div class="tile"><strong>CO3 · Develop software</strong><p>Develop Embedded C logic using ADC sampling, timers, interrupts and a state machine to control irrigation safely.</p><span class="tag">Apply · L3</span></div>
+<div class="tile"><strong>CO4 · Integrate devices</strong><p>Integrate sensors, pump driver, indicators and optional serial communication into a functioning prototype.</p><span class="tag">Apply · L3</span></div>
+<div class="tile"><strong>CO5 · Evaluate prototype</strong><p>Evaluate response, reliability, energy use and safety using a documented test plan and measured results.</p><span class="tag">Evaluate · L5</span></div>
+</div>
+<h3>Suggested evidence for assessment</h3>
+<p>CO1: annotated block diagram; CO2: interface and power calculations; CO3: commented firmware and test cases; CO4: working integration demonstration; CO5: test report with measured data, limitations and improvement plan.</p>
+</section>
+
+<section class="card" id="quiz">
+<h2>4. Gamified quiz: Embedded Systems Mission</h2>
+<p>Answer all 12 questions. Each correct answer earns 10 points. Feedback appears after you submit. Try to earn the <strong>Embedded Systems Champion</strong> title!</p>
+<div class="grid">
+<div class="tile"><strong>Mission 1</strong><br>Architecture & hardware<br><span class="muted">Questions 1–4 · CO1/CO2</span></div>
+<div class="tile"><strong>Mission 2</strong><br>Firmware & integration<br><span class="muted">Questions 5–9 · CO3/CO4</span></div>
+<div class="tile"><strong>Mission 3</strong><br>Testing & responsibility<br><span class="muted">Questions 10–12 · CO5</span></div>
+</div>
+<div class="progress" aria-label="Quiz progress"><span id="progressBar"></span></div>
+<p class="muted" id="progressText">0 of 12 answered</p>
+<form id="quizForm">
+<div id="questions"></div>
+<button type="submit">Submit mission</button>
+<button type="button" class="secondary" id="resetBtn">Try again</button>
+</form>
+<div id="result" aria-live="polite"></div>
+</section>
+<section class="card">
+<h2>5. Suggested classroom implementation</h2>
+<ol>
+<li><strong>Explore (10 minutes):</strong> introduce the farm scenario and identify the user need.</li>
+<li><strong>Design (20 minutes):</strong> teams create a block diagram and allocate hardware/software functions.</li>
+<li><strong>Debate (15 minutes):</strong> discuss safety, energy, cost, reliability and environmental context.</li>
+<li><strong>Check learning (10 minutes):</strong> complete the quiz individually and review the explanations.</li>
+<li><strong>Reflect (5 minutes):</strong> each learner records one design decision and one uncertainty to investigate.</li>
+</ol>
+<p class="muted">Faculty note: The case and quiz are original AI-assisted teaching materials for classroom adaptation. Review technical details against the actual board, sensor datasheets, laboratory rules and approved syllabus before use.</p>
+</section>
+</main>
+<footer><div class="wrap">ES03 · Embedded Systems | Teaching case and CO-linked quiz<br><a href="https://k-gh-projects.github.io/es03-embedded-systems/">Return to the ES03 course webpage</a></div></footer>
+<script>
+const questions = [
+{co:"CO1",q:"Which component executes the control program and coordinates the irrigation system?",o:["Microcontroller CPU","Soil-moisture probe","Pump motor","Solar panel"],a:0,e:"The microcontroller CPU executes instructions and coordinates sensing, decisions and outputs."},
+{co:"CO1",q:"Which microcontroller feature converts the sensor's analogue voltage into a digital value?",o:["UART","ADC","PWM output","Watchdog"],a:1,e:"An analogue-to-digital converter (ADC) samples an analogue input and produces a digital representation."},
+{co:"CO2",q:"Why should a pump not be connected directly to a typical microcontroller GPIO pin?",o:["GPIO pins only work as inputs","The pump needs a clock signal","The pump may require more current and voltage than the pin can safely supply","GPIO pins cannot produce logic levels"],a:2,e:"A GPIO pin has limited voltage and current capability. A properly rated driver stage and suitable protection are required."},
+{co:"CO2",q:"Which design action best protects the pump from running when the tank is empty?",o:["Ignore the tank sensor","Use a tank-level input as an interlock in the control logic","Increase the display brightness","Sample soil moisture less often"],a:1,e:"A tank-level interlock can inhibit pump operation when water is unavailable."},
+{co:"CO3",q:"A periodic sensor sample is required every fixed interval. Which resource is most suitable for generating the interval?",o:["Timer peripheral","UART data register","GPIO pull-up","Flash program memory"],a:0,e:"A hardware timer can generate periodic events or interrupts with predictable timing."},
+{co:"CO3",q:"What is a key advantage of using a finite-state machine for standby, watering and fault modes?",o:["It removes the need for testing","It makes every task run simultaneously","It clarifies allowed states and transitions","It guarantees zero power consumption"],a:2,e:"A state machine makes operating modes and transition conditions explicit, helping structure and test the firmware."},
+{co:"CO3",q:"A tank-empty signal must be noticed promptly even while the main loop performs other work. Which approach can help?",o:["An interrupt on the input, with a safe handler design","A longer delay loop","Removing the input connection","Printing continuous debug text only"],a:0,e:"An interrupt can notify the processor promptly; the handler should remain short and defer lengthy work safely."},
+{co:"CO4",q:"Which interface is commonly used for a simple two-wire connection to compatible sensors?",o:["I²C","Parallel printer port","VGA","Audio jack"],a:0,e:"I²C uses clock and data lines and supports multiple addressed devices on a shared bus."},
+{co:"CO4",q:"A team wants to inspect controller messages on a computer using a basic serial terminal. Which interface is a common choice?",o:["ADC","UART","DAC","PWM"],a:1,e:"UART provides asynchronous serial communication commonly used for debugging and device-to-device data exchange."},
+{co:"CO5",q:"Which evidence most directly supports a claim that the prototype uses less energy after an optimization?",o:["A more attractive enclosure","A measured comparison of energy use under comparable test conditions","A longer project title","A statement that the code is efficient"],a:1,e:"A controlled measurement comparison provides evidence for energy-use claims."},
+{co:"CO5",q:"What should a useful test plan include?",o:["Only the final photograph","Requirements, test conditions, expected results and recorded observations","Only the names of team members","Only the source-code listing"],a:1,e:"A test plan connects requirements to repeatable procedures and observable results."},
+{co:"CO5",q:"During evaluation, the pump sometimes switches rapidly near the moisture threshold. Which improvement should be investigated?",o:["Remove all sensor checks","Use hysteresis or suitable filtering and verify the response experimentally","Disable the tank-level interlock","Increase the pump voltage without checking its rating"],a:1,e:"Hysteresis or filtering can reduce threshold chatter. The change must be validated with measured system behaviour."}
+];
+const host=document.getElementById("questions");
+questions.forEach((q,i)=>{
+ const field=document.createElement("fieldset");field.className="question";
+ const legend=document.createElement("legend");legend.textContent=`${i+1}. ${q.q} `;field.appendChild(legend);
+ const tag=document.createElement("span");tag.className="tag";tag.textContent=q.co;legend.appendChild(tag);
+ const opts=document.createElement("div");opts.className="options";
+ q.o.forEach((v,j)=>{const label=document.createElement("label");label.className="option";const input=document.createElement("input");input.type="radio";input.name=`q${i}`;input.value=j;input.addEventListener("change",updateProgress);const span=document.createElement("span");span.textContent=v;label.append(input,span);opts.appendChild(label);});
+ field.appendChild(opts);const fb=document.createElement("div");fb.className="feedback";fb.id=`fb${i}`;field.appendChild(fb);host.appendChild(field);
+});
+function updateProgress(){const n=questions.filter((q,i)=>document.querySelector(`input[name="q${i}"]:checked`)).length;document.getElementById("progressBar").style.width=(n/questions.length*100)+"%";document.getElementById("progressText").textContent=`${n} of ${questions.length} answered`;}
+document.getElementById("quizForm").addEventListener("submit",e=>{
+ e.preventDefault();let score=0,answered=0;const co={CO1:[0,0],CO2:[0,0],CO3:[0,0],CO4:[0,0],CO5:[0,0]};
+ questions.forEach((q,i)=>{const chosen=document.querySelector(`input[name="q${i}"]:checked`);const fb=document.getElementById(`fb${i}`);answered+=!!chosen;const ok=chosen&&Number(chosen.value)===q.a;if(ok)score+=10;co[q.co][1]++;if(ok)co[q.co][0]++;fb.className="feedback "+(ok?"good":"bad");fb.textContent=(ok?"Correct. ":"Review. ")+q.e;});
+ const r=document.getElementById("result");r.style.display="block";const title=score>=110?"Embedded Systems Champion":score>=80?"Systems Engineer":score>=50?"Prototype Explorer":"Keep Practising";
+ r.innerHTML=`<h3>${title}</h3><p><strong>Score: ${score}/120</strong> · ${answered}/12 answered</p><p>${score>=110?"Outstanding work!":score>=80?"Strong understanding. Review any missed concepts.":score>=50?"Good progress. Revisit the explanations and try again.":"Use the feedback to revise the course concepts, then retry."}</p><h3>CO-wise performance</h3><ul>${Object.entries(co).map(([k,v])=>`<li>${k}: ${v[0]} / ${v[1]} correct</li>`).join("")}</ul>`;
+ r.scrollIntoView({behavior:"smooth",block:"center"});
+});
+document.getElementById("resetBtn").addEventListener("click",()=>{document.getElementById("quizForm").reset();document.querySelectorAll(".feedback").forEach(x=>{x.className="feedback";x.textContent="";});document.getElementById("result").style.display="none";updateProgress();});
+</script>
+</body>
+</html>
