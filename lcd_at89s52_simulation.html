@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AT89S52 + 16x2 LCD Interactive Lab</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#17243a;--ink:#e8f0ff;--muted:#9fb0ca;--cyan:#54d6e8;--green:#8df0b1;--line:#2a3a55;--amber:#ffd27a}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#09111f,#101d31 55%,#0a1424);color:var(--ink);font:15px/1.5 system-ui,Segoe UI,Arial,sans-serif}
+header{padding:24px clamp(16px,4vw,48px) 18px;border-bottom:1px solid var(--line);background:#0b1424}
+.kicker{color:var(--cyan);font-size:.78rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+h1{font-size:clamp(1.6rem,3vw,2.4rem);margin:5px 0}.sub{color:var(--muted);max-width:900px;margin:0}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.tab{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:9px 15px;border-radius:10px;cursor:pointer;font-weight:700}
+.tab[aria-selected=true]{background:#164055;border-color:var(--cyan);color:#bff8ff}
+main{max-width:1250px;margin:auto;padding:22px clamp(14px,3vw,32px) 50px}
+.panel{display:none}.panel.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{background:linear-gradient(160deg,var(--panel),#101a2b);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 12px 30px #0002;min-width:0}
+.card h2{font-size:1.15rem;margin:0 0 12px}.muted{color:var(--muted)}
+label{display:block;font-weight:700;margin:10px 0 5px}
+input,textarea,select{width:100%;background:#091321;border:1px solid #3a506f;color:var(--ink);padding:10px 12px;border-radius:9px;font:inherit}
+textarea{resize:vertical;min-height:62px}
+button.action{background:var(--cyan);color:#06202a;border:0;border-radius:9px;padding:10px 15px;font-weight:800;cursor:pointer;margin:8px 7px 0 0}
+button.secondary{background:#263852;color:var(--ink);border:1px solid #49617f}
+button:focus-visible,.tab:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.lcd-wrap{background:#07110f;border:8px solid #9aa6a2;border-radius:15px;padding:15px;box-shadow:inset 0 0 0 3px #596a62,0 10px 25px #0005;margin:12px 0}
+.lcd{background:#9fbd82;color:#132815;font:700 clamp(1rem,2vw,1.5rem)/1.8 "Courier New",monospace;letter-spacing:.05em;padding:8px 12px;min-height:92px;text-shadow:0 0 1px #263b1d;white-space:pre;overflow:hidden}
+.lcd-line{height:1.8em;overflow:hidden}
+.status{padding:9px 12px;border-radius:9px;background:#0b2c28;color:var(--green);margin-top:10px;min-height:42px}
+.pinmap{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.pin{background:#0c1829;border:1px solid var(--line);padding:8px;border-radius:8px;font-size:.9rem}
+.pin b{color:var(--cyan)}
+svg{max-width:100%;height:auto;display:block;margin:auto;background:#0c1728;border-radius:12px}
+pre{overflow:auto;background:#07111f;border:1px solid var(--line);padding:15px;border-radius:12px;color:#d9e9ff;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre}
+.note{border-left:3px solid var(--amber);padding:9px 12px;background:#2b2619;color:#ffe6b0;border-radius:0 8px 8px 0;margin-top:12px}
+footer{border-top:1px solid var(--line);padding:18px;text-align:center;color:var(--muted);font-size:.88rem}
+@media(max-width:800px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+ <div class="kicker">Embedded Systems · Virtual Experiment</div>
+ <h1>AT89S52 Microcontroller — 16×2 LCD Interfacing</h1>
+ <p class="sub">Type your own message, send it to a simulated HD44780-compatible LCD, inspect the circuit connections and study the matching Keil µVision C51 program.</p>
+ <nav role="tablist" aria-label="Simulation sections">
+  <button class="tab" role="tab" aria-selected="true" aria-controls="sim" id="t-sim">Live simulation</button>
+  <button class="tab" role="tab" aria-selected="false" aria-controls="circuit" id="t-circuit">Circuit diagram</button>
+  <button class="tab" role="tab" aria-selected="false" aria-controls="code" id="t-code">Keil µVision51 program</button>
+  <button class="tab" role="tab" aria-selected="false" aria-controls="goal" id="t-goal">Learning goal</button>
+ </nav>
+</header>
+<main>
+<section class="panel active" id="sim" role="tabpanel" aria-labelledby="t-sim">
+ <div class="grid">
+  <article class="card">
+   <h2>1. Enter LCD text</h2>
+   <p class="muted">Each row accepts up to 16 characters. Extra characters are clipped, as on a physical 16×2 display.</p>
+   <label for="line1">Line 1</label><input id="line1" maxlength="32" value="HELLO STUDENTS">
+   <label for="line2">Line 2</label><input id="line2" maxlength="32" value="AT89S52 + LCD">
+   <label for="speed">Display update</label>
+   <select id="speed"><option value="instant">Instant</option><option value="slow">Character-by-character</option></select>
+   <div><button class="action" id="send">Send to LCD</button><button class="action secondary" id="clear">Clear display</button><button class="action secondary" id="reset">Reset</button></div>
+   <div class="status" id="status" aria-live="polite">Ready. Enter text and select “Send to LCD”.</div>
+  </article>
+  <article class="card">
+   <h2>2. Virtual 16×2 LCD</h2>
+   <div class="lcd-wrap"><div class="lcd" aria-label="LCD output"><div class="lcd-line" id="lcd1">                </div><div class="lcd-line" id="lcd2">                </div></div></div>
+   <div class="pinmap">
+    <div class="pin"><b>VSS</b> → GND</div><div class="pin"><b>VDD</b> → +5 V</div>
+    <div class="pin"><b>VEE</b> → Contrast potentiometer</div><div class="pin"><b>RS</b> → P3.0</div>
+    <div class="pin"><b>RW</b> → P3.1 (held LOW for writes)</div><div class="pin"><b>EN</b> → P3.2</div>
+    <div class="pin"><b>D0–D7</b> → P2.0–P2.7</div><div class="pin"><b>LED A/K</b> → Backlight supply/GND</div>
+   </div>
+   <p class="muted">Simulation model: 8-bit data mode. The browser models the visible character output and basic send/clear actions; it does not execute MCU machine code or emulate electrical timing.</p>
+  </article>
+ </div>
+</section>
+<section class="panel" id="circuit" role="tabpanel" aria-labelledby="t-circuit">
+ <article class="card">
+  <h2>Connection diagram — 8-bit interface</h2>
+  <p class="muted">Suggested wiring for an AT89S52 DIP-40 device and a standard 16-pin character LCD. Use a regulated +5 V supply and a common ground.</p>
+  <svg viewBox="0 0 1000 600" role="img" aria-label="AT89S52 connected to 16 by 2 LCD with Port 2 data lines and Port 3 control lines">
+   <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="#62dce9" stroke-width="1.5"/></marker></defs>
+   <rect x="65" y="100" width="330" height="390" rx="18" fill="#172c46" stroke="#70a4ca" stroke-width="3"/>
+   <text x="230" y="140" text-anchor="middle" fill="#eaf4ff" font-size="24" font-weight="bold">AT89S52</text>
+   <text x="230" y="170" text-anchor="middle" fill="#9fb0ca" font-size="15">40-pin 8052 MCU</text>
+   <rect x="605" y="135" width="330" height="260" rx="16" fill="#263b2d" stroke="#a9c18a" stroke-width="3"/>
+   <rect x="635" y="170" width="270" height="110" rx="8" fill="#9fbd82" stroke="#d0e2b4" stroke-width="3"/>
+   <text x="770" y="215" text-anchor="middle" fill="#1c321e" font-size="22" font-family="monospace">16 × 2 LCD</text>
+   <text x="770" y="247" text-anchor="middle" fill="#1c321e" font-size="17" font-family="monospace">HD44780 type</text>
+   <text x="770" y="330" text-anchor="middle" fill="#eaf4ff" font-size="18">LCD connector (16 pins)</text>
+   <g fill="#dceaff" font-size="18"><text x="95" y="225">P2.0 – P2.7</text><text x="95" y="270">P3.0</text><text x="95" y="310">P3.1</text><text x="95" y="350">P3.2</text><text x="95" y="410">VCC / GND</text><text x="95" y="450">XTAL / RESET</text></g>
+   <g stroke="#62dce9" stroke-width="3" fill="none" marker-end="url(#arr)"><path d="M395 220 H500 V300 H605"/><path d="M395 270 H525 V345 H605"/><path d="M395 310 H545 V360 H605"/><path d="M395 350 H565 V375 H605"/></g>
+   <g fill="#baf5fa" font-size="16"><text x="425" y="205">D0–D7 → LCD D0–D7</text><text x="420" y="260">RS → RS</text><text x="425" y="305">RW → RW</text><text x="435" y="350">EN → EN</text></g>
+   <path d="M395 410 H500 V450 H770 V395" stroke="#ffd27a" stroke-width="3" fill="none"/>
+   <text x="535" y="475" fill="#ffd27a" font-size="17">+5 V, GND common</text>
+   <rect x="625" y="420" width="290" height="105" rx="12" fill="#172c46" stroke="#ffd27a" stroke-width="2"/>
+   <text x="770" y="450" text-anchor="middle" fill="#ffe6b0" font-size="17">10 kΩ contrast potentiometer</text>
+   <text x="770" y="480" text-anchor="middle" fill="#ffe6b0" font-size="15">Ends: +5 V and GND</text><text x="770" y="505" text-anchor="middle" fill="#ffe6b0" font-size="15">Wiper: LCD pin 3 (VEE)</text>
+   <text x="65" y="555" fill="#9fb0ca" font-size="15">RW is driven LOW by P3.1 for write-only operation. Add a suitable current-limiting resistor for the LCD backlight if required by the module.</text>
+  </svg>
+  <div class="note"><b>Important:</b> The drawing is a functional connection overview, not a pin-by-pin PCB layout. Verify the exact LCD module datasheet and AT89S52 package pinout before wiring hardware. For a basic 8051 circuit, provide a clock source and reset network as specified by the MCU datasheet.</div>
+ </article>
+</section>
+<section class="panel" id="code" role="tabpanel" aria-labelledby="t-code">
+ <article class="card">
+  <h2>Keil µVision IDE — Embedded C (C51)</h2>
+  <p class="muted">Create a C51 project, select AT89S52 (or the matching device entry), add a C source file, build, and program the generated HEX file using a compatible programmer. This example uses 8-bit mode.</p>
+  <pre id="source">#include &lt;REG52.H&gt;
+
+#define LCD_DATA P2
+
+sbit RS = P3^0;
+sbit RW = P3^1;
+sbit EN = P3^2;
+
+void delay_ms(unsigned int ms)
+{
+    unsigned int i, j;
+    for(i = 0; i &lt; ms; i++)
+        for(j = 0; j &lt; 1275; j++);
+}
+
+void lcd_command(unsigned char cmd)
+{
+    LCD_DATA = cmd;
+    RS = 0;       /* command register */
+    RW = 0;       /* write operation */
+    EN = 1;
+    delay_ms(1);
+    EN = 0;
+    delay_ms(2);
+}
+
+void lcd_data(unsigned char dat)
+{
+    LCD_DATA = dat;
+    RS = 1;       /* data register */
+    RW = 0;
+    EN = 1;
+    delay_ms(1);
+    EN = 0;
+    delay_ms(2);
+}
+
+void lcd_init(void)
+{
+    lcd_command(0x38); /* 8-bit, 2 lines, 5x7 font */
+    lcd_command(0x0C); /* display ON, cursor OFF */
+    lcd_command(0x01); /* clear display */
+    lcd_command(0x06); /* increment cursor */
+}
+
+void lcd_string(char *str)
+{
+    while(*str)
+        lcd_data(*str++);
+}
+
+void main(void)
+{
+    lcd_init();
+
+    lcd_command(0x80); /* first row, first column */
+    lcd_string("HELLO STUDENTS");
+
+    lcd_command(0xC0); /* second row, first column */
+    lcd_string("AT89S52 + LCD");
+
+    while(1);
+}</pre>
+  <button class="action" id="copy">Copy program</button><span class="muted" id="copymsg" aria-live="polite"></span>
+  <div class="note">Timing loops depend on oscillator frequency and compiler settings; calibrate delays for the actual board. For production-quality firmware, use timer-based delays and check the LCD controller timing requirements.</div>
+ </article>
+</section>
+<section class="panel" id="goal" role="tabpanel" aria-labelledby="t-goal">
+ <article class="card">
+  <h2>Learning goal and activity</h2>
+  <p>After completing this virtual experiment, learners should be able to explain and demonstrate how an 8052-family microcontroller transfers commands and character data to a 16×2 LCD using an 8-bit parallel interface.</p>
+  <h3>Expected learning evidence</h3>
+  <ul>
+   <li>Identify LCD power, contrast, control and data pins.</li>
+   <li>Map Port 2 data lines and Port 3 control signals to the LCD.</li>
+   <li>Distinguish command mode (RS = 0) from character-data mode (RS = 1).</li>
+   <li>Modify the two text fields and predict the resulting 16×2 display.</li>
+   <li>Relate the simulation sequence to the Keil C51 source program.</li>
+  </ul>
+  <h3>Try this</h3>
+  <ol>
+   <li>Display your name on row 1 and your class/experiment on row 2.</li>
+   <li>Enter more than 16 characters and observe the 16-character limit.</li>
+   <li>Compare the LCD output with the two lcd_string() calls in the source.</li>
+   <li>Explain why RW is grounded in this write-only example.</li>
+  </ol>
+  <p class="muted">CO alignment: primarily supports CO2 (design and develop an embedded prototype) and CO3 (implement, test and debug an application) as described on the ES03 course site.</p>
+ </article>
+</section>
+</main>
+<footer>Interactive teaching simulation · AT89S52 / 8052 · 16×2 character LCD</footer>
+<script>
+const tabs=[...document.querySelectorAll('.tab')], panels=[...document.querySelectorAll('.panel')];
+function show(id){tabs.forEach(t=>{const on=t.getAttribute('aria-controls')===id;t.setAttribute('aria-selected',on);});panels.forEach(p=>p.classList.toggle('active',p.id===id));}
+tabs.forEach(t=>t.addEventListener('click',()=>show(t.getAttribute('aria-controls'))));
+const l1=document.getElementById('lcd1'),l2=document.getElementById('lcd2'),status=document.getElementById('status');
+const fit=s=>Array.from(s).slice(0,16).join('').padEnd(16,' ');
+let job=null;
+function stop(){if(job){clearInterval(job);job=null;}}
+function render(a,b){l1.textContent=fit(a);l2.textContent=fit(b);}
+document.getElementById('send').addEventListener('click',()=>{
+ stop();const a=document.getElementById('line1').value,b=document.getElementById('line2').value;
+ if(document.getElementById('speed').value==='instant'){render(a,b);status.textContent='Display updated: 16 character positions per row.';return;}
+ let i=0,aa='',bb='';render('','');status.textContent='Writing characters to the virtual LCD…';
+ job=setInterval(()=>{if(i<16){aa+=Array.from(a)[i]||' ';bb+=Array.from(b)[i]||' ';render(aa,bb);i++;}else{stop();status.textContent='Character transfer complete.';}},110);
+});
+document.getElementById('clear').addEventListener('click',()=>{stop();render('','');status.textContent='LCD clear command (0x01) simulated.';});
+document.getElementById('reset').addEventListener('click',()=>{stop();document.getElementById('line1').value='HELLO STUDENTS';document.getElementById('line2').value='AT89S52 + LCD';render('','');status.textContent='Simulation reset. Ready for a new message.';});
+document.getElementById('copy').addEventListener('click',async()=>{const text=document.getElementById('source').textContent;try{await navigator.clipboard.writeText(text);document.getElementById('copymsg').textContent=' Program copied.';}catch(e){document.getElementById('copymsg').textContent=' Select and copy the code manually.';}});
+render('','');
+</script>
+</body></html>
