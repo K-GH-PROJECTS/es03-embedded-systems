@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ES03 Embedded Systems – CO Attainment & CO-PO Analysis Dashboard</title>
+  <style>
+    :root {
+      --primary: #1c4587;
+      --primary-light: #e8eef7;
+      --accent: #2b6cb0;
+      --success-bg: #d9ead3;
+      --success-text: #274e13;
+      --warn-bg: #fff2cc;
+      --warn-text: #7f6000;
+      --danger-bg: #f4cccc;
+      --danger-text: #990000;
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Top Navigation Bar */
+    .navbar {
+      background-color: var(--primary);
+      color: #ffffff;
+      padding: 1rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .navbar h1 {
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .navbar .subtitle {
+      font-size: 0.85rem;
+      opacity: 0.85;
+    }
+
+    .nav-links a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      transition: background 0.2s;
+    }
+
+    .nav-links a:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 1.5rem auto;
+      padding: 0 1.25rem 3rem;
+    }
+
+    /* Notice Banner */
+    .notice {
+      background-color: var(--warn-bg);
+      color: var(--warn-text);
+      border-left: 4px solid #bf9000;
+      padding: 0.85rem 1rem;
+      border-radius: 6px;
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    /* Tab Navigation */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.6rem 1.1rem;
+      border-radius: 6px 6px 0 0;
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Cards & Summary Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.2rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .kpi-card .label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .kpi-card .value {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .kpi-card .meta {
+      font-size: 0.8rem;
+      margin-top: 0.25rem;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 0.7rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    th {
+      background-color: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #f9fafb;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge-pass {
+      background-color: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .badge-warn {
+      background-color: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .badge-fail {
+      background-color: var(--danger-bg);
+      color: var(--danger-text);
+    }
+
+    /* Pure CSS Bar Charts */
+    .chart-row {
+      display: grid;
+      grid-template-columns: 70px 1fr 75px;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+      font-size: 0.9rem;
+    }
+
+    .bar-track {
+      position: relative;
+      height: 24px;
+      background-color: #e5e7eb;
+      border-radius: 6px;
+      overflow: visible;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 6px;
+      transition: width 0.5s ease;
+    }
+
+    .bar-fill.pass {
+      background-color: #2f855a;
+    }
+
+    .bar-fill.fail {
+      background-color: #c53030;
+    }
+
+    .target-line {
+      position: absolute;
+      top: -4px;
+      bottom: -4px;
+      width: 2px;
+      background-color: #1f2937;
+      z-index: 2;
+    }
+
+    .target-legend {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div>
+      <h1>ES03 Embedded Systems</h1>
+      <div class="subtitle">Automated CO Attainment &amp; CO-PO Analysis Dashboard</div>
+    </div>
+    <nav class="nav-links">
+      <a href="https://k-gh-projects.github.io/es03-embedded-systems/">&larr; Back to Course Home</a>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <div class="notice">
+      <strong>Important Note:</strong> The figures displayed below are calculated from the 20-student sample (dummy) dataset embedded in the dashboard script. Replace sample marks and verify COs, POs, mappings, and the 60% target against the officially approved syllabus before academic submission.
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" onclick="openTab(event, 'overview')">Overview</button>
+      <button class="tab-btn" onclick="openTab(event, 'co')">CO Attainment</button>
+      <button class="tab-btn" onclick="openTab(event, 'mapping')">CO-PO Mapping</button>
+      <button class="tab-btn" onclick="openTab(event, 'po')">PO Analysis</button>
+      <button class="tab-btn" onclick="openTab(event, 'plan')">Improvement Plan</button>
+    </div>
+
+    <!-- OVERVIEW TAB -->
+    <section id="overview" class="tab-panel active">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="label">COs Achieved Target</div>
+          <div class="value">4 / 5</div>
+          <div class="meta">Target threshold: 60.00%</div>
+        </div>
+        <div class="kpi-card">
+          <div class="label">POs Achieved Target</div>
+          <div class="value">5 / 7</div>
+          <div class="meta">Weighted CO average</div>
+        </div>
+        <div class="kpi-card">
+          <div class="label">Students Assessed</div>
+          <div class="value">20</div>
+          <div class="meta">Sample cohort (S001–S020)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="label">Priority Weak Outcome</div>
+          <div class="value" style="color:#c53030;">CO4</div>
+          <div class="meta">52.30% (15 below target)</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Course Outcome (CO) Attainment Chart</h2>
+        <div id="co-chart"></div>
+        <div class="target-legend">&#9646; Vertical black line indicates the <strong>60%</strong> default attainment target.</div>
+      </div>
+
+      <div class="card">
+        <h2>Programme Outcome (PO) Attainment Chart</h2>
+        <div id="po-chart"></div>
+        <div class="target-legend">&#9646; Vertical black line indicates the <strong>60%</strong> default attainment target.</div>
+      </div>
+    </section>
+
+    <!-- CO ATTAINMENT TAB -->
+    <section id="co" class="tab-panel">
+      <div class="card">
+        <h2>Course Outcomes (CO) Attainment Summary</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>CO Code</th>
+                <th>Course Outcome Description</th>
+                <th class="center">Attainment (%)</th>
+                <th class="center">Target (%)</th>
+                <th class="center">Status</th>
+                <th class="center">Students Below Target</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>CO1</strong></td>
+                <td>Analyse real-world problems suitable for embedded system applications.</td>
+                <td class="center">77.15%</td>
+                <td class="center">60.00%</td>
+                <td class="center"><span class="badge badge-pass">Achieved</span></td>
+                <td class="center">0 / 20</td>
+              </tr>
+              <tr>
+                <td><strong>CO2</strong></td>
+                <td>Design and develop embedded system prototypes using appropriate hardware and software.</td>
+                <td class="center">71.65%</td>
+                <td class="center">60.00%</td>
+                <td class="center"><span class="badge badge-pass">Achieved</span></td>
+                <td class="center">0 / 20</td>
+              </tr>
+              <tr>
+                <td><strong>CO3</strong></td>
+                <td>Implement, test and debug embedded system applications.</td>
+                <td class="center">66.55%</td>
+                <td class="center">60.00%</td>
+                <td class="center"><span class="badge badge-pass">Achieved</span></td>
+                <td class="center">4 / 20</td>
+              </tr>
+              <tr>
+                <td><strong>CO4</strong></td>
+                <td>Apply responsible, ethical and sustainable practices in embedded system design.</td>
+                <td class="center">52.30%</td>
+                <td class="center">60.00%</td>
+                <td class="center"><span class="badge badge-fail">Weak CO</span></td>
+                <td class="center">15 / 20</td>
+              </tr>
+              <tr>
+                <td><strong>CO5</strong></td>
+                <td>Collaborate, document and communicate embedded system project outcomes.</td>
+                <td class="center">60.60%</td>
+                <td class="center">60.00%</td>
+                <td class="center"><span class="badge badge-warn">Achieved (Monitor)</span></td>
+                <td class="center">9 / 20</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAPPING TAB -->
+    <section id="mapping" class="tab-panel">
+      <div class="card">
+        <h2>CO-PO Mapping Matrix</h2>
+        <p style="font-size:0.88rem;color:var(--muted);margin-bottom:1rem;">
+          Correlation levels: <strong>1</strong> = Low, <strong>2</strong> = Medium, <strong>3</strong> = High, <strong>&ndash;</strong> = No direct mapping.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Course Outcome</th>
+                <th class="center">PO1</th>
+                <th class="center">PO2</th>
+                <th class="center">PO3</th>
+                <th class="center">PO4</th>
+                <th class="center">PO5</th>
+                <th class="center">PO6</th>
+                <th class="center">PO7</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>CO1</strong>: Real-world problem analysis</td>
+                <td class="center">3</td><td class="center">3</td><td class="center">1</td><td class="center">&ndash;</td><td class="center">&ndash;</td><td class="center">&ndash;</td><td class="center">&ndash;</td>
+              </tr>
+              <tr>
+                <td><strong>CO2</strong>: Prototype design &amp; development</td>
+                <td class="center">2</td><td class="center">2</td><td class="center">3</td><td class="center">&ndash;</td><td class="center">2</td><td class="center">&ndash;</td><td class="center">&ndash;</td>
+              </tr>
+              <tr>
+                <td><strong>CO3</strong>: Implement, test and debug</td>
+                <td class="center">2</td><td class="center">2</td><td class="center">3</td><td class="center">2</td><td class="center">3</td><td class="center">&ndash;</td><td class="center">&ndash;</td>
+              </tr>
+              <tr>
+                <td><strong>CO4</strong>: Responsible &amp; sustainable practices</td>
+                <td class="center">&ndash;</td><td class="center">&ndash;</td><td class="center">&ndash;</td><td class="center">&ndash;</td><td class="center">&ndash;</td><td class="center">3</td><td class="center">3</td>
+              </tr>
+              <tr>
+                <td><strong>CO5</strong>: Collaboration &amp; documentation</td>
+                <td class="center">&ndash;</td><td class="center">&ndash;</td><td class="center">&ndash;</td><td class="center">&ndash;</td><td class="center">1</td><td class="center">2</td><td class="center">&ndash;</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PO ANALYSIS TAB -->
+    <section id="po" class="tab-panel">
+      <div class="card">
+        <h2>Programme Outcomes (PO) Attainment Analysis</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>PO Code</th>
+                <th>Programme Outcome Description</th>
+                <th class="center">Attainment (%)</th>
+                <th class="center">Target (%)</th>
+                <th class="center">Status</th>
+                <th>Mapped COs</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>PO1</strong></td>
+                <td>Engineering knowledge</td>
+                <td class="center">72.55%</td>
+                <td class="center">60.00%</td>
+                <td class="center"><span class="badge badge-pass">Achieved</span></td>
+                <td>CO1, CO2, CO3</td>
+              </tr>
+              <tr>
+                <td><strong>PO2</strong></td>
+                <td>Problem analysis</td>
+                <td class="center">72.55%</td>
+                <td class="center">60.00%</td>
+                <td class="center"><span class="badge badge-pass">Achieved</span></td>
+                <td>CO1, CO2, CO3</td>
+              </tr>
+              <tr>
+                <td><strong>PO3</strong></td>
+                <td>Design and development of solutions</td>
+                <td class="center">70.25%</td>
+                <td class="center">60.00%</td>
+                <td class="center"><span class="badge badge-pass">Achieved</span></td>
+                <td>CO1, CO2, CO3</td>
+              </tr>
+              <tr>
+                <td><strong>PO4</strong></td>
+                <td>Conduct investigations of complex problems</td>
+                <td class="center">66.55%</td>
+                <td class="center">60.00%</td>
+                <td class="center"><span class="badge badge-pass">Achieved</span></td>
+                <td>CO3</td>
+              </tr>
+              <tr>
+                <td><strong>PO5</strong></td>
+                <td>Modern tool usage</td>
+                <td class="center">67.26%</td>
+                <td class="center">60.00%</td>
+                <td class="center"><span class="badge badge-pass">Achieved</span></td>
+                <td>CO2, CO3, CO5</td>
+              </tr>
+              <tr>
+                <td><strong>PO6</strong></td>
+                <td>The engineer and society</td>
+                <td class="center">55.62%</td>
+                <td class="center">60.00%</td>
+                <td class="center"><span class="badge badge-fail">Weak PO</span></td>
+                <td>CO4, CO5</td>
+              </tr>
+              <tr>
+                <td><strong>PO7</strong></td>
+                <td>Environment and sustainability</td>
+                <td class="center">52.30%</td>
+                <td class="center">60.00%</td>
+                <td class="center"><span class="badge badge-fail">Weak PO</span></td>
+                <td>CO4</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMPROVEMENT PLAN TAB -->
+    <section id="plan" class="tab-panel">
+      <div class="card">
+        <h2>Continuous Improvement Action Plan</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>CO Code</th>
+                <th class="center">Attainment</th>
+                <th>Observation</th>
+                <th>Suggested Improvement Action</th>
+                <th>Timeline</th>
+                <th>Evidence of Improvement</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>CO1</strong></td>
+                <td class="center">77.15%</td>
+                <td>Target achieved</td>
+                <td>Continue existing teaching and assessment practices. Share effective learning activities with other COs.</td>
+                <td>Ongoing</td>
+                <td>Maintain or improve attainment in the next assessment cycle.</td>
+              </tr>
+              <tr>
+                <td><strong>CO2</strong></td>
+                <td class="center">71.65%</td>
+                <td>Target achieved</td>
+                <td>Continue existing teaching and assessment practices. Share effective learning activities with other COs.</td>
+                <td>Ongoing</td>
+                <td>Maintain or improve attainment in the next assessment cycle.</td>
+              </tr>
+              <tr>
+                <td><strong>CO3</strong></td>
+                <td class="center">66.55%</td>
+                <td>Target achieved</td>
+                <td>Continue existing teaching and assessment practices. Share effective learning activities with other COs.</td>
+                <td>Ongoing</td>
+                <td>Maintain or improve attainment in the next assessment cycle.</td>
+              </tr>
+              <tr>
+                <td><strong>CO4</strong></td>
+                <td class="center">52.30%</td>
+                <td>Below target &ndash; Priority improvement required</td>
+                <td>Include activities on energy efficiency, responsible hardware selection, e-waste and sustainable design.</td>
+                <td>Next 3 weeks</td>
+                <td>Sustainability-based design tasks and student reflections.</td>
+              </tr>
+              <tr>
+                <td><strong>CO5</strong></td>
+                <td class="center">60.60%</td>
+                <td>Marginally above target &ndash; Monitor</td>
+                <td>Provide targeted practice and formative feedback to strengthen student performance.</td>
+                <td>Next assessment cycle</td>
+                <td>Consistent attainment above the target in the next assessment.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      ES03 Embedded Systems &bull; Automated CO Attainment &amp; CO-PO Analysis Dashboard &bull; Target Benchmark: 60%
+    </footer>
+  </main>
+
+  <script>
+    const TARGET = 60;
+
+    const coData = [
+      { label: "CO1", value: 77.15 },
+      { label: "CO2", value: 71.65 },
+      { label: "CO3", value: 66.55 },
+      { label: "CO4", value: 52.30 },
+      { label: "CO5", value: 60.60 }
+    ];
+
+    const poData = [
+      { label: "PO1", value: 72.55 },
+      { label: "PO2", value: 72.55 },
+      { label: "PO3", value: 70.25 },
+      { label: "PO4", value: 66.55 },
+      { label: "PO5", value: 67.26 },
+      { label: "PO6", value: 55.62 },
+      { label: "PO7", value: 52.30 }
+    ];
+
+    function renderChart(containerId, items) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = items.map(item => {
+        const statusClass = item.value >= TARGET ? "pass" : "fail";
+        return `
+          <div class="chart-row">
+            <strong>${item.label}</strong>
+            <div class="bar-track">
+              <div class="target-line" style="left: ${TARGET}%;"></div>
+              <div class="bar-fill ${statusClass}" style="width: ${item.value}%;"></div>
+            </div>
+            <span style="text-align:right;font-weight:600;">${item.value.toFixed(2)}%</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openTab(evt, tabId) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(tabId).classList.add("active");
+      evt.currentTarget.classList.add("active");
+    }
+
+    renderChart("co-chart", coData);
+    renderChart("po-chart", poData);
+  </script>
+</body>
+</html>
